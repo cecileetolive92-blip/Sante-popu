@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santé des populations en 1h30</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan : lecture linéaire, ordre = rendement en ✪. Marine + ambre (✪). */
+:root{--bg:#f6f7f9;--card:#fff;--ink:#16202e;--mute:#566274;--line:#dfe3ea;--accent:#0f5c73;--star:#b45309;--starbg:#fdf0d9;--key:#e8f3f6;--warn:#fff4e5;
+--serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161e;--card:#18212c;--ink:#e6ebf2;--mute:#9aa7b8;--line:#2a3646;--accent:#6cc4dc;--star:#f4b24a;--starbg:#3a2c14;--key:#16303a;--warn:#33281a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10161e;--card:#18212c;--ink:#e6ebf2;--mute:#9aa7b8;--line:#2a3646;--accent:#6cc4dc;--star:#f4b24a;--starbg:#3a2c14;--key:#16303a;--warn:#33281a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 80px}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance;line-height:1.2}
+h1{font-size:2rem;margin:28px 0 6px}
+h2{font-size:1.45rem;margin:0}
+h3{font-size:1.08rem;margin:22px 0 6px;color:var(--accent)}
+p{margin:8px 0}
+.lead{color:var(--mute);margin:0 0 14px}
+.s{color:var(--star);font-weight:700;letter-spacing:1px;white-space:nowrap}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px;padding:8px 16px;display:flex;gap:6px;overflow-x:auto}
+nav a{flex:none;font-size:.85rem;font-weight:600;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--card)}
+nav a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 14px;margin:14px 0}
+.plan table{width:100%;border-collapse:collapse;font-size:.95rem}
+.plan td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.plan tr:last-child td{border:0}
+.plan td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
+.legend{background:var(--starbg);border-radius:10px;padding:10px 14px;font-size:.95rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 16px 14px;margin:22px 0;scroll-margin-top:60px}
+.head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:2px solid var(--accent);padding-bottom:8px;margin-bottom:6px}
+.head .t{font-size:.85rem;color:var(--mute);white-space:nowrap}
+.key{background:var(--key);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;margin:12px 0}
+.key b.k{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:4px}
+.warn{background:var(--warn);border-left:4px solid var(--star);border-radius:6px;padding:8px 14px;margin:12px 0;font-size:.95rem}
+ul{margin:6px 0;padding-left:1.15rem}
+li{margin:4px 0}
+li li{font-size:.97rem}
+.tw{overflow-x:auto;margin:10px 0}
+table.d{border-collapse:collapse;width:100%;font-size:.93rem;min-width:420px}
+table.d th,table.d td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.d th{background:var(--key)}
+.done{margin-top:12px}
+.done button{font:inherit;font-size:.9rem;padding:8px 14px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.done button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.eq{font-family:ui-monospace,Menlo,monospace;background:var(--key);padding:2px 6px;border-radius:4px;font-size:.92rem}
+footer{color:var(--mute);font-size:.9rem;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Santé des populations : l'essentiel en 1h30</h1>
+<p class="lead">Résumé des 11 fiches Médisup (UE8), classé par rendement en ✪ : on commence par ce qui tombe le plus. Chaque notion est expliquée, pas seulement citée.</p>
+
+<div class="legend"><span class="s">✪</span> tombé 1 fois · <span class="s">✪✪</span> 2 fois · <span class="s">✪✪✪</span> 3 fois ou plus au concours (légende de la prépa). Les ✪ reportés ici sont ceux lus sur les fiches scannées.</div>
+
+<nav aria-label="Sommaire">
+<a href="#s1">1 Systèmes</a><a href="#s2">2 VIH/VHB/AES</a><a href="#s3">3 Aliments/eau</a><a href="#s4">4 Intro SP</a><a href="#s5">5 Grands pb</a><a href="#s6">6 Sécurité</a><a href="#s7">7 Respiratoire</a><a href="#s8">8 Hygiène</a><a href="#s9">9 Monde</a><a href="#s10">10 Pionniers</a><a href="#s11">Flash</a>
+</nav>
+
+<div class="plan">
+<table>
+<tr><td><b>1.</b> Systèmes de santé (France, Bismarck/Beveridge, USA)</td><td>15 min</td></tr>
+<tr><td><b>2.</b> Risques sexuels et sanguins (VIH, hépatites, AES)</td><td>12 min</td></tr>
+<tr><td><b>3.</b> Risques par l'alimentation et l'eau</td><td>10 min</td></tr>
+<tr><td><b>4.</b> Introduction à la santé publique</td><td>10 min</td></tr>
+<tr><td><b>5.</b> Grands problèmes de santé publique (chiffres)</td><td>8 min</td></tr>
+<tr><td><b>6.</b> Sécurité et surveillance sanitaires</td><td>8 min</td></tr>
+<tr><td><b>7.</b> Infections respiratoires</td><td>8 min</td></tr>
+<tr><td><b>8.</b> Infections de contact, hygiène</td><td>6 min</td></tr>
+<tr><td><b>9.</b> Santé dans le monde</td><td>8 min</td></tr>
+<tr><td><b>10.</b> Pionniers</td><td>5 min</td></tr>
+</table>
+</div>
+<div class="warn"><b>Fiabilité.</b> Les fiches sont des scans lus par OCR. Les chiffres marqués <b>(?)</b> sont mal lisibles : vérifier sur la fiche si le temps le permet. Les noms marqués † ne figuraient pas lisiblement et sont complétés de mémoire.</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+<div class="head"><h2>1. Systèmes de santé</h2><span class="t">≈ 15 min</span></div>
+<p class="lead">Fiches : Introduction aux systèmes de santé (n°5) et Système de santé français. Plusieurs ✪✪✪ ici.</p>
+
+<div class="key"><b class="k">À retenir absolument</b>
+<ul>
+<li><span class="s">✪✪✪</span> Beveridge = <b>universalité</b> (tout citoyen, sans lien avec le travail).</li>
+<li><span class="s">✪✪✪</span> France : <b>libre choix du médecin</b>.</li>
+<li><span class="s">✪✪✪</span> USA : <b>assurances privées + 3 programmes publics</b>, système non universel.</li>
+<li><span class="s">✪✪✪</span> <b>CSBM 2024 : 255 Md€ = 8,7 % du PIB</b> (3 723 € par habitant).</li>
+</ul></div>
+
+<h3>Les deux grands modèles</h3>
+<div class="tw"><table class="d">
+<tr><th></th><th>Bismarck</th><th>Beveridge</th></tr>
+<tr><td>Date, origine</td><td>Allemagne, 1883</td><td>Royaume-Uni, rapport de 1942 demandé par Churchill <span class="s">✪✪</span></td></tr>
+<tr><td>Logique</td><td>Assurance : on est couvert parce qu'on travaille</td><td>Solidarité nationale : on est couvert parce qu'on est citoyen</td></tr>
+<tr><td>Financement</td><td>Cotisations sociales des salariés et employeurs</td><td>Impôts <span class="s">✪</span>, pas de cotisations <span class="s">✪✪</span></td></tr>
+<tr><td>Gestion</td><td>Caisses (partenaires sociaux)</td><td>Gérée et régulée par l'État <span class="s">✪✪</span></td></tr>
+<tr><td>Exemples</td><td>Allemagne, France à l'origine</td><td>Royaume-Uni (NHS), Suède, Danemark, Finlande</td></tr>
+<tr><td>Défaut typique</td><td>Exclut ceux sans emploi (corrigé ensuite)</td><td>Délais d'attente <span class="s">✪</span></td></tr>
+</table></div>
+<ul>
+<li><b>Principe des 3U de Beveridge</b> : <b>U</b>niversalité <span class="s">✪✪✪</span> (tous les citoyens), <b>U</b>nité (un seul système), <b>U</b>niformité (mêmes prestations pour tous).</li>
+</ul>
+
+<h3>France : un système mixte</h3>
+<ul>
+<li>Né en <b>1945</b> sur un modèle bismarckien : financement par cotisations <span class="s">✪✪</span>. Il a ensuite glissé vers l'impôt (<b>CSG</b>) et est devenu <b>universel</b> <span class="s">✪</span>.</li>
+<li><b>Libre choix du médecin</b> <span class="s">✪✪✪</span>, mais encadré par le parcours de soins coordonné (voir plus bas).</li>
+<li>Classée <b>1<sup>re</sup> du classement OMS</b> <span class="s">✪✪</span> (contexte du classement lu avec difficulté <b>(?)</b>).</li>
+<li>Espérance de vie 2015 : <b>79 ans (hommes) et 85 ans (femmes)</b> <span class="s">✪✪</span>. <b>Déserts médicaux</b> <span class="s">✪</span>. Dépense de santé : environ 12 % du PIB.</li>
+<li>En Europe : la santé reste une compétence des États. L'UE agit par <b>subsidiarité</b> (elle n'intervient que si l'échelon national ne suffit pas) et assure la <b>libre circulation</b> des personnes et des soins <span class="s">✪</span>.</li>
+</ul>
+
+<h3>USA</h3>
+<ul>
+<li>Système <b>non universel</b> <span class="s">✪✪</span> : <b>assurances privées + 3 programmes gouvernementaux</b> <span class="s">✪✪✪</span>.</li>
+<li>Programmes : <b>Medicare</b> (personnes âgées), <b>Medicaid</b> (faibles revenus), <b>SCHIP</b> (enfants, créé en <b>1997 sous Clinton</b> <span class="s">✪✪</span>). Medicaid et Medicare créés en 1965 <span class="s">✪</span>.</li>
+<li>Assurance via l'employeur : environ 48 % <span class="s">✪</span> ; Medicaid et Medicare environ 15 % chacun <span class="s">✪</span>.</li>
+<li><b>17 % du PIB</b> consacrés à la santé en 2021 <span class="s">✪✪</span> (le plus élevé du monde) mais environ <b>9 % de la population non couverte en 2020</b> <span class="s">✪✪</span>. Réforme <b>ACA (Obamacare)</b> pour étendre la couverture.</li>
+</ul>
+
+<h3>L'offre de soins française</h3>
+<ul>
+<li><b>Professions médicales</b> : médecins <span class="s">✪</span>, <b>sages-femmes</b> <span class="s">✪✪</span>, <b>chirurgiens-dentistes</b> <span class="s">✪✪</span>, pharmaciens <span class="s">✪</span>. Les infirmiers, kinés, etc. sont <b>paramédicaux</b>. Infirmiers = profession de santé la plus nombreuse (environ 600 000), médecins en 2<sup>e</sup>.</li>
+<li>Exercice <b>libéral</b> (en ville, payé à l'acte) / <b>salarié</b> (hôpital, salaire fixe) / mixte. Principes de la médecine libérale (Charte de 1927) : libre choix, liberté d'installation, paiement direct, liberté de prescription… tous aujourd'hui remis en cause ou aménagés (CESP pour installer en zone sous-dotée).</li>
+<li>Évolution : le nombre de généralistes baisse depuis 2012, celui des autres spécialistes augmente. 1 médecin sur 2 est une femme. Le rapport infirmiers/médecins est proche de 1 en France contre 2,4 en moyenne UE-15 <span class="s">✪</span>.</li>
+<li><b>Secteurs conventionnels</b> :
+<ul>
+<li><b>Secteur 1</b> : tarif de la Sécu (consultation 30 €), <b>pas de dépassements d'honoraires</b> <span class="s">✪✪</span>, cotisations sociales prises en charge.</li>
+<li><b>Secteur 2</b> : tarifs libres, dépassements possibles, remboursement sur la base du tarif Sécu.</li>
+<li><b>Hors convention</b> : tarifs libres, remboursement <b>inférieur à 1 €</b> <span class="s">✪✪</span>.</li>
+</ul></li>
+<li><b>Parcours de soins coordonné</b> <span class="s">✪</span> : passer d'abord par le <b>médecin traitant</b>. Sinon <b>pénalité</b> <span class="s">✪</span> (moindre remboursement, tarif de consultation majoré). <b>Exceptions</b> : urgence, gynécologue, ophtalmologue, psychiatre, stomatologue <span class="s">✪</span>.</li>
+<li><b>Hôpitaux</b> (environ 3 100 établissements) : public 60 % des lits, ESPIC (privé non lucratif, missions de service public) 15 %, privé lucratif 25 % (surtout dans le sud). Les centres hospitaliers assurent l'essentiel du court séjour en médecine-chirurgie-obstétrique (MCO) <span class="s">✪</span>.</li>
+<li>Ordre décroissant des lits : <b>MCO &gt; SMR &gt; psychiatrie &gt; SLD</b> (SMR = soins médicaux et de réadaptation, SLD = soins de longue durée).</li>
+<li><b>EHPAD</b> <span class="s">✪</span> : environ 600 000 places pour 2 millions de personnes âgées dépendantes. Hébergement payé par le résident et sa famille (aide : ASH), dépendance (aide : APA), soins payés par l'Assurance maladie.</li>
+</ul>
+
+<h3>Les 5 niveaux de prévention (reviennent partout)</h3>
+<div class="tw"><table class="d">
+<tr><th>Niveau</th><th>Quand / population</th><th>Objectif et exemples</th></tr>
+<tr><td>Primordiale</td><td>Avant les facteurs de risque</td><td>Empêcher leur apparition : urbanisme, politiques publiques</td></tr>
+<tr><td>Primaire</td><td>Population saine</td><td>Réduire l'<b>incidence</b> : vaccination, lutte contre le tabac</td></tr>
+<tr><td>Secondaire</td><td>Maladie débutante, sans symptôme</td><td>Réduire la <b>prévalence</b> : <b>dépistage</b> et traitement précoce</td></tr>
+<tr><td>Tertiaire</td><td>Malade symptomatique</td><td>Limiter complications, rechutes, séquelles : rééducation, éducation thérapeutique</td></tr>
+<tr><td>Quaternaire</td><td>Tout patient</td><td>Éviter les soins inutiles ou iatrogènes (surdiagnostic, surtraitement)</td></tr>
+</table></div>
+
+<h3>Dépenses et financement</h3>
+<ul>
+<li><b>CSBM</b> (consommation de soins et de biens médicaux) : valeur des soins et biens qui servent directement à traiter une perturbation de l'état de santé <span class="s">✪</span>. <b>255 Md€ en 2024 = 8,7 % du PIB</b> <span class="s">✪✪✪</span>.</li>
+<li>Répartition de la CSBM : hôpital public 37 %, <b>médicaments 14 %</b> <span class="s">✪✪</span>, médecins et sages-femmes en libéral 9 %, auxiliaires médicaux 8 %, dentistes 5 %, transports sanitaires 3 % <span class="s">✪</span>.</li>
+<li><b>DCSi</b> (dépense courante de santé au sens international) : 333 Md€, <b>11,4 % du PIB</b>. Elle inclut la CSBM (environ ¾), la prévention, la gouvernance et les soins de longue durée. Elle sert aux <b>comparaisons internationales</b> (part de richesse consacrée à la santé) <span class="s">✪</span>.</li>
+<li><b>Qui paie la CSBM</b> : Sécurité sociale <b>78,7 %</b> <span class="s">✪</span> (premier financeur), complémentaires 12,8 %, ménages (« reste à charge ») 7,8 %, État 0,7 % (AME).</li>
+<li><b>Ressources de la Sécu</b> : cotisations 56,4 %, <b>CSG 20,4 %</b>, impôts et taxes 17,7 % (dont taxes tabac, alcool, boissons sucrées). Tendance historique : moins de cotisations, plus d'impôts.</li>
+<li><b>Ticket modérateur</b> <span class="s">✪✪</span> : part non remboursée par l'Assurance maladie, calculée sur le <b>tarif de base de la Sécu</b> et non sur le prix réel payé <span class="s">✪✪</span>. La complémentaire peut le rembourser. Il n'inclut pas la franchise.</li>
+<li><b>Reste à charge</b> <span class="s">✪✪</span> : ce qui reste à payer après l'Assurance maladie <b>et</b> les complémentaires.</li>
+<li><b>Franchises</b> : 1 € par boîte de médicaments, 1 € par acte paramédical, 4 € par transport sanitaire, plafond 70 € par an <b>(?)</b>. Exonérations : mineurs, femmes enceintes, bénéficiaires de la CSS ou de l'AME. Forfait hospitalier 23 € par jour selon la fiche <b>(?)</b>.</li>
+<li><b>Taux de remboursement des médicaments</b> : 15 %, 30 %, 65 % ou 100 %. Il baisse si le <b>SMR</b> (service médical rendu) est insuffisant <span class="s">✪</span>.</li>
+<li><b>100 % santé</b> : prise en charge intégrale de l'optique, des audioprothèses et des prothèses dentaires dans un « panier » limité, sans condition de ressources.</li>
+<li><b>Pourquoi la dépense augmente</b> : dépenses multipliées depuis 1950 (2,5 % du PIB à l'époque, Trente Glorieuses : hôpitaux, médicaments, formation des médecins), puis freinage depuis les années 1980. Consommation plus élevée aux âges extrêmes, donc <b>le vieillissement</b> augmente mécaniquement la dépense <span class="s">✪✪✪</span> (21 % de plus de 65 ans en 2022, 28 % dans 30 ans).</li>
+<li><b>Modes de paiement</b> : médecins en ville payés <b>à l'acte</b> (pas par capitation), tarifs négociés entre syndicats et Assurance maladie. Hôpital financé à l'activité (<b>T2A</b>, mise en place 2003-2008), prix fixés chaque année par le ministre.</li>
+<li><b>Régulation de l'offre</b> : numerus clausus (1971, supprimé en 2019), ARS au niveau régional, réduction des lits et des durées de séjour, développement de l'HAD, références de la HAS <span class="s">✪</span>, rémunération sur objectifs de qualité (ROSP).</li>
+<li><b>Régimes</b> : général (majorité des salariés et indépendants), spéciaux (SNCF, RATP, notaires), agricole (MSA). Branches : maladie, AT-MP, retraite, famille, autonomie, recouvrement.</li>
+</ul>
+<div class="done"><button type="button" data-done="s1" aria-pressed="false">Marquer comme lu</button></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+<div class="head"><h2>2. Risques sexuels et sanguins</h2><span class="t">≈ 12 min</span></div>
+<p class="lead">Fiche : Risques sexuels et sanguins. Beaucoup de ✪ sur le VIH, l'hépatite B et la conduite à tenir après un accident d'exposition au sang (AES).</p>
+
+<div class="key"><b class="k">À retenir absolument</b>
+<ul>
+<li><span class="s">✪✪✪</span> <b>Hépatite B</b> : transmission sanguine, sexuelle <b>et</b> materno-fœtale (sexuelle et mère-enfant bien plus fréquentes pour le VHB que le VHC).</li>
+<li><span class="s">✪✪</span> <b>Vaccin hépatite B</b> : 3 injections, pas de rappel, <b>obligatoire pour le personnel de santé</b>.</li>
+<li><span class="s">✪✪</span> <b>AES</b> : désinfecter <b>5 min</b> dans un antiseptique ; <b>traitement post-exposition VIH en moins de 48 h</b>, trithérapie de 28 jours ; déclarer comme accident du travail.</li>
+<li><span class="s">✪✪</span> VIH : principale voie = <b>sexuelle</b>.</li>
+</ul></div>
+
+<h3>Comprendre le risque</h3>
+<ul>
+<li>IST = infections sexuellement transmissibles : VIH, VHB, VHC, papillomavirus (HPV), herpès (HSV 1 et 2), mpox, gonocoque, chlamydia, mycoplasme, syphilis, trichomonase, morpions, gale.</li>
+<li><b>Facteurs de risque</b> : partenaires nombreux ou inconnus, drogues ou alcool avant le rapport (désinhibition), rapports entre hommes plus à risque, rapport <b>réceptif</b> plus à risque qu'insertif, lésions sanglantes (règles, viol), pratiques orales ou anales <span class="s">✪</span>, <b>absence de préservatif</b>.</li>
+</ul>
+
+<h3>VIH</h3>
+<ul>
+<li>Virus à ARN avec <b>transcriptase inverse</b>. Il détruit les défenses immunitaires et expose aux <b>infections opportunistes</b>. Voies : <b>sexuelle</b> <span class="s">✪✪</span>, sanguine <span class="s">✪</span>, materno-fœtale <span class="s">✪</span>.</li>
+<li><b>Traitement</b> : trithérapie à vie, efficace et bien tolérée. La réplication est bloquée <span class="s">✪</span>, ce qui protège le système immunitaire <b>et</b> évite de contaminer le partenaire. Pas de guérison, pas de vaccin.</li>
+<li><b>Dépistage</b> : recherche d'anticorps anti-VIH par <b>TROD</b> (test rapide sur une goutte de sang, résultat en 5 à 20 min ; si douteux, confirmation par prise de sang) ou par <b>sérologie</b> <span class="s">✪</span>. TROD fiable si le dernier risque date de plus de 3 mois. <b>Déclaration obligatoire.</b></li>
+<li><b>Prévention combinée</b> : préservatif, dépistage régulier (CeGIDD), <b>TPE</b> (traitement post-exposition) : trithérapie de 28 jours, à débuter en moins de 48 h après le risque, disponible aux urgences, surveillance 3 mois. <b>PrEP</b> (traitement pré-exposition) : pour une personne séronégative à risque, avant des rapports non protégés ; elle ne protège que du VIH. Traiter une personne séropositive protège ses partenaires. Seringues stériles pour les usagers de drogues injectables.</li>
+</ul>
+
+<h3>Hépatites B et C</h3>
+<div class="tw"><table class="d">
+<tr><th></th><th>VHB</th><th>VHC</th></tr>
+<tr><td>Voies</td><td>Sang, <b>sexuelle, mère-enfant</b> <span class="s">✪✪✪</span> (très fréquentes)</td><td>Presque uniquement sanguine (toxicomanie, transfusion sans sécurité)</td></tr>
+<tr><td>Vaccin</td><td><b>Oui</b> : 3 injections, pas de rappel, obligatoire pour le personnel soignant <span class="s">✪✪</span></td><td>Non</td></tr>
+<tr><td>Traitement</td><td><b>Suspensif</b> (à vie, pas de guérison)</td><td><b>Curatif</b> (antiviraux directs, guérison &gt; 95 %), recontamination possible</td></tr>
+<tr><td>Complications</td><td colspan="2">Inflammation du foie, puis cirrhose et cancer du foie à long terme</td></tr>
+<tr><td>Dépistage</td><td colspan="2">Recherche d'anticorps par TROD ou sérologie <span class="s">✪</span></td></tr>
+</table></div>
+
+<h3>Autres IST</h3>
+<ul>
+<li><b>HPV</b> : l'IST <b>la plus transmissible</b> <span class="s">✪</span> ; 42 types dont 12 cancérigènes. 90 % des infections guérissent spontanément en 2 ans. Si l'infection persiste : cancer du col, du pénis, de l'anus <span class="s">✪</span>. Vaccin <b>Gardasil 9</b> à 11-14 ans (rattrapage jusqu'à 19 ans, jusqu'à 26 ans pour les hommes ayant des rapports avec des hommes). Dépistage du col par frottis.</li>
+<li><b>Herpès</b> : lésions de la peau, bouche, lèvres, yeux, organes génitaux. <b>Récurrences</b> lors de stress ou d'immunodépression <span class="s">✪</span>. Danger pour l'immunodéprimé (encéphalite) et le nouveau-né. Aciclovir, éviter les rapports en phase éruptive.</li>
+<li><b>Mpox</b> : maladie à déclaration obligatoire. Transmission par contact rapproché, sexuel <span class="s">✪</span>, objets contaminés, gouttelettes. Fièvre, éruption douloureuse, guérison en 2 à 4 semaines. Isolement, FFP2 pour les soignants. Vaccin vivant atténué, 2 doses.</li>
+<li><b>Chlamydia, gonocoque</b> : brûlures urinaires <span class="s">✪</span>, écoulement. Prélèvement sur le <b>1<sup>er</sup> jet d'urine du matin</b> <span class="s">✪</span>. Antibiotiques, traiter le partenaire. <b>Risque de stérilité</b> surtout chez la femme <span class="s">✪</span>.</li>
+<li><b>Syphilis</b> (<i>Treponema pallidum</i>) : chancre indolore, puis éruption. Diagnostic par <b>sérologie</b> <span class="s">✪</span>. Antibiotiques.</li>
+<li><b>Gale</b> : prurit surtout nocturne. Traiter le patient, l'entourage et les partenaires <b>en même temps</b>, et décontaminer linge et logement. <b>Morpions</b> : insecticide, changer et laver la literie.</li>
+<li><b>Doxycycline post-exposition</b> : pour personnes à haut risque, protège contre chlamydia et syphilis mais pas contre le gonocoque.</li>
+</ul>
+
+<h3>Accident d'exposition au sang (AES)</h3>
+<ul>
+<li><b>Définition</b> : tout contact avec du sang ou un liquide visiblement souillé de sang, par <b>piqûre ou coupure</b>, projection sur muqueuse (œil, bouche) ou sur peau lésée. Virus en cause : VIH, VHB, VHC, mais <b>tous les micro-organismes présents dans le sang</b> <span class="s">✪</span>.</li>
+<li><b>Risque de transmission après piqûre</b> : VIH environ <b>0,3 %</b>, VHB <b>6 à 30 %</b>, VHC environ 1,8 % <b>(?)</b>.</li>
+<li><b>Le risque augmente si</b> : blessure profonde <span class="s">✪</span>, aiguille creuse <span class="s">✪</span>, aiguille visiblement souillée <span class="s">✪</span>, gros calibre <span class="s">✪</span>, charge virale élevée du patient source.</li>
+<li><b>Conduite à tenir</b> :
+<ol>
+<li><b>Plaie cutanée</b> : lavage à l'eau courante et au savon, rinçage <span class="s">✪</span>, puis <b>désinfection par trempage 5 min</b> dans un antiseptique <span class="s">✪✪</span>.</li>
+<li><b>Projection sur muqueuse</b> : rinçage abondant au sérum physiologique pendant plus de 5 min.</li>
+<li>Évaluer le risque : patient source (prélever son sang <span class="s">✪</span>), terrain de la personne accidentée.</li>
+<li><b>TPE anti-VIH</b> si indiqué <span class="s">✪✪</span> : <b>moins de 48 h</b> <span class="s">✪✪</span>, trithérapie de 28 jours.</li>
+<li><b>Déclarer</b> : accident du travail si survenu pendant le temps de travail <span class="s">✪✪</span>. Suivi sérologique de 6 à 12 semaines <span class="s">✪</span>.</li>
+</ol></li>
+<li><b>Prévention</b> : <b>précautions standard</b> <span class="s">✪</span> (hygiène des mains, gants, matériel sécurisé et <b>à usage unique</b>), <b>vaccination VHB obligatoire</b> des soignants, circuit de déclaration dans tous les établissements. L'employeur doit évaluer les risques, former, fournir du matériel de sécurité.</li>
+</ul>
+
+<h3>Cas clinique type (jeu de questions fréquent)</h3>
+<p>Homme de 37 ans, aventure d'un soir il y a un mois. <b>Interrogatoire</b> : partenaires, type de rapport, syndrome grippal, signes urinaires, cutanés, gorge. <b>Examens</b> : sérologies VIH, VHB, VHC, syphilis ; prélèvement d'urine pour gonocoque, chlamydia, mycoplasme. <b>En attendant</b> : rapports protégés, pas de don du sang <span class="s">✪</span>. Traiter le patient et les partenaires, respecter le secret médical, vérifier la vaccination hépatite B (et proposer l'hépatite A si pratiques oro-anales).</p>
+<div class="done"><button type="button" data-done="s2" aria-pressed="false">Marquer comme lu</button></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+<div class="head"><h2>3. Alimentation et eau</h2><span class="t">≈ 10 min</span></div>
+<p class="lead">Fiche : Infections liées à l'environnement (TIAC, eau, légionellose).</p>
+
+<div class="key"><b class="k">À retenir absolument</b>
+<ul>
+<li><span class="s">✪✪✪</span> <b>Botulisme</b> : conserves mal stérilisées, paralysie (déglutition, double vision, muscles respiratoires).</li>
+<li><span class="s">✪✪</span> Viande hachée <b>bien cuite</b> pour enfants, femmes enceintes, personnes âgées, immunodéprimés.</li>
+<li><span class="s">✪✪</span> Plats froids &lt; 10 °C, plats chauds ≥ 63 °C ; conservation de moins de 2 h hors froid.</li>
+<li><span class="s">✪</span> <b>TIAC</b> = au moins 2 cas d'une même origine alimentaire.</li>
+</ul></div>
+
+<h3>TIAC (toxi-infection alimentaire collective)</h3>
+<ul>
+<li><b>Définition</b> <span class="s">✪</span> : apparition d'au moins <b>deux cas similaires</b>, en général digestifs, dont on peut rapporter la cause à une <b>même origine alimentaire</b>. Maladie à déclaration obligatoire. 1 200 à 1 800 TIAC par an, 10 000 à 16 000 malades. Lieux : 30 % repas familiaux, 30 % restauration collective, 40 % restaurants.</li>
+<li><b>Confirmée</b> si l'agent est isolé (selles, sang, restes de repas, environnement) ; <b>suspectée</b> si on déduit l'agent des signes cliniques, de l'incubation et des aliments.</li>
+<li><b>80 % des TIAC viennent de germes manuportés</b> (mains sales).</li>
+</ul>
+<div class="tw"><table class="d">
+<tr><th>Agent</th><th>Aliments</th><th>Incubation</th><th>Signes</th></tr>
+<tr><td>Salmonelle</td><td>Œufs, volailles, crudités souillées par des matières fécales</td><td>24-48 h</td><td>Vomissements, diarrhée, fièvre</td></tr>
+<tr><td>Staphylocoque doré (toxine)</td><td>Aliments manipulés (œufs, lait, charcuterie)</td><td>30 min - 4 h</td><td>Nausées, vomissements, douleurs</td></tr>
+<tr><td><b>Listeria</b></td><td>Charcuteries, laits, <b>fromages crus</b>, se multiplie au froid</td><td>5-30 jours</td><td>Syndrome grippal, méningite, <b>avortement</b></td></tr>
+<tr><td><b>Botulisme</b> <span class="s">✪✪✪</span></td><td>Conserves mal stérilisées (bactérie sporulée, résistante à la chaleur)</td><td>12-48 h</td><td>Troubles de déglutition, diplopie, paralysie des membres et des muscles respiratoires, mort possible en 3 à 7 jours</td></tr>
+<tr><td>Choléra, virus (rota, calici)</td><td>Eau contaminée, coquillages, mains sales</td><td>Quelques heures</td><td>Diarrhée aqueuse</td></tr>
+<tr><td>Anisakiase</td><td>Poissons crus (sushi)</td><td>-</td><td>Douleurs abdominales, ulcérations</td></tr>
+</table></div>
+<ul>
+<li><b>Facteurs favorisants</b> : mains sales, <b>rupture de la chaîne du froid</b>, défaut de cuisson, produits au lait cru. Les bactéries se multiplient très vite : <i>E. coli</i> double en 20 min, donc ×16 en 1 h 20.</li>
+</ul>
+
+<h3>10 recommandations de l'ANSES (cuisine)</h3>
+<ul>
+<li>Mains propres (savon, eau). <b>Pas de cuisine en cas de gastro-entérite</b> <span class="s">✪</span>.</li>
+<li>Mettre les aliments au réfrigérateur <b>au plus tard 2 h</b> après préparation <span class="s">✪</span>. Frigo propre, entre <b>0 et +4 °C</b> dans la zone la plus froide.</li>
+<li>Planches et ustensiles séparés entre cru et cuit.</li>
+<li>Produits traiteurs, pâtisseries à la crème : conserver au frais, consommer sous 3 jours après achat.</li>
+<li><b>Viande hachée cuite à cœur</b> pour les personnes à risque <span class="s">✪✪</span>. Viande, poisson ou lait crus déconseillés aux enfants, femmes enceintes, immunodéprimés <span class="s">✪</span>.</li>
+<li>Biberon : pas plus d'1 h à température ambiante, pas plus de 48 h au frais <span class="s">✪</span>.</li>
+</ul>
+
+<h3>Contrôle en restauration collective</h3>
+<ul>
+<li><b>HACCP</b> (<i>Hazard Analysis Critical Control Point</i>) : méthode d'analyse des dangers par identification des points critiques, souvent avec la méthode des 5M. Réglementation européenne pour toute la filière (« paquet hygiène », 2006) <span class="s">✪</span>.</li>
+<li>Les inspecteurs de la <b>DDPP</b> constatent les infractions avec des pouvoirs de police administrative et judiciaire <span class="s">✪</span>.</li>
+<li>Points de contrôle : tenue du personnel, lavage des mains, marche en avant, dates des produits (DLC, DDM), températures, <b>plats témoins conservés</b> <span class="s">✪</span>.</li>
+<li><b>Températures</b> : froid positif 0 à +3 °C pour les produits frais ; <b>plats chauds ≥ 63 °C</b> ; denrées froides <b>&lt; 10 °C</b> <span class="s">✪</span> ; zone dangereuse entre +10 et +63 °C, <b>moins de 2 h</b> <span class="s">✪✪</span> (refroidissement en moins d'1 h).</li>
+</ul>
+
+<h3>Eau</h3>
+<ul>
+<li><b>John Snow, choléra, Londres 1854</b> (quartier de Soho) : en pleine théorie des « miasmes », il cartographie les 127 décès en 3 jours, ils entourent la <b>pompe de Broad Street</b>. Il fait retirer le bras de la pompe, les cas chutent. Une couche d'un nourrisson malade avait contaminé la fosse près de la pompe. Agent : <i>Vibrio cholerae</i>, diarrhées profuses.</li>
+<li><b>Mary Mallon (« Typhoid Mary »)</b> : cuisinière porteuse saine de la typhoïde, contamine des dizaines de personnes, mise en quarantaine à vie (exemple de <b>porteur sain</b> et de conflit entre liberté individuelle et protection collective).</li>
+<li><b>Eau potable en France</b> : 68 % des nappes phréatiques, 32 % des eaux de surface. Étapes : dégrillage, coagulation-décantation, filtration sur sable, <b>ozonation</b> (bactéricide, virucide), charbon actif (pesticides), <b>chloration</b> <span class="s">✪</span> (maintient la qualité jusqu'au robinet), puis stockage et distribution.</li>
+<li><b>En hôpital</b> : eau non traitée (eau froide sanitaire), eaux spécifiques traitées sur place (microfiltration au point d'usage pour les patients vulnérables, hémodialyse, endoscopes), eaux stériles, eaux techniques. Critères bactériologiques : flore totale, <b><i>E. coli</i></b> (indicateur de contamination fécale), <b><i>Pseudomonas aeruginosa</i></b> (infections graves chez les patients fragiles).</li>
+</ul>
+
+<h3>Légionellose</h3>
+<ul>
+<li>Décrite en 1976 à Philadelphie (congrès de vétérans de l'American Legion : 182 malades, 29 décès). <b><i>Legionella pneumophila</i></b>, pneumonie grave. <b>Maladie à déclaration obligatoire.</b></li>
+<li>Vit dans les eaux douces, se multiplie entre <b>20 et 45 °C</b>, favorisée par la stagnation et les <b>biofilms</b>. Contamination par <b>inhalation de microgouttelettes</b> (douches, tours aéroréfrigérantes) <b>(?)</b>, après multiplication dans les réseaux d'eau chaude, les ballons.</li>
+<li>Incubation 2 à 10 jours. Létalité 5 à 20 %, <b>jusqu'à 50 % si nosocomiale</b> (patient hospitalisé depuis ≥ 10 jours, ou séjour d'au moins 1 jour dans l'établissement dans les 10 jours avant les signes).</li>
+<li>Prévention : maîtrise de la température de l'eau chaude, entretien des réseaux, surveillance réglementaire.</li>
+</ul>
+<div class="done"><button type="button" data-done="s3" aria-pressed="false">Marquer comme lu</button></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+<div class="head"><h2>4. Introduction à la santé publique</h2><span class="t">≈ 10 min</span></div>
+<p class="lead">Fiche n°1. Peu de ✪ en nombre mais ce sont les définitions de base : elles servent à répondre à tout le reste.</p>
+
+<div class="key"><b class="k">À retenir absolument</b>
+<ul>
+<li><span class="s">✪</span> La santé est <b>un état dynamique</b> : bien-être physique, mental et social, pas seulement l'absence de maladie (OMS, 1946).</li>
+<li><span class="s">✪✪</span> Médecine clinique = <b>curatif</b>, individu. Santé publique = <b>préventif</b>, population.</li>
+<li><span class="s">✪</span> Prévention primaire = baisse l'<b>incidence</b> ; secondaire = dépistage ; tertiaire = réduire les complications.</li>
+<li><span class="s">✪</span> Les soins n'expliquent que <b>10 à 15 %</b> de l'état de santé d'une population.</li>
+</ul></div>
+
+<h3>Définitions</h3>
+<ul>
+<li><b>Santé (OMS 1946)</b> : « état de complet bien-être physique, mental et social, et ne consiste pas seulement en une absence de maladie ou d'infirmité ». Elle est <b>dynamique</b> <span class="s">✪</span> : influencée tout au long de la vie. Care (prendre soin) ≠ cure (guérir).</li>
+<li><b>Santé publique (Winslow, 1920)</b> : « science et art de prévenir les maladies, de prolonger la vie et de promouvoir la santé par les efforts coordonnés de la communauté ». Elle s'appuie sur l'épidémiologie, les statistiques, la recherche, l'économie, la sociologie, le droit. Elle ne « appartient » pas aux soignants.</li>
+</ul>
+<div class="tw"><table class="d">
+<tr><th></th><th>Médecine clinique</th><th>Santé publique</th></tr>
+<tr><td>Niveau</td><td>Un patient</td><td>Une population</td></tr>
+<tr><td>Question</td><td>« Comment soigner ce patient ? »</td><td>« Comment améliorer la santé de tous ? »</td></tr>
+<tr><td>Moment</td><td>Après la maladie</td><td>Avant la maladie</td></tr>
+<tr><td>Objectif</td><td>Guérir, soulager : <b>curatif</b> <span class="s">✪✪</span></td><td><b>Préventif</b></td></tr>
+<tr><td>Exemple</td><td>Pneumonie : diagnostic, traitement</td><td>Campagne de vaccination anti-pneumocoque ou grippe</td></tr>
+</table></div>
+
+<h3>Déterminants de la santé</h3>
+<ul>
+<li>Facteurs qui influencent la santé d'une personne ou d'une population. Le <b>modèle en 3 sphères</b> distingue : <b>facteurs matériels et structurels</b> (logement, travail, environnement) <span class="s">✪</span>, <b>influences sociales et locales</b> <span class="s">✪</span>, <b>sphère individuelle</b> <span class="s">✪</span> (âge, sexe, hérédité = <b>intrinsèques, non modifiables</b> <span class="s">✪</span> ; les autres sont <b>extrinsèques, modifiables</b>).</li>
+<li>Catégories : biologiques, comportementaux (tabac, <b>alcool</b> <span class="s">✪</span>, alimentation, activité physique), environnementaux (air, eau, logement), sociaux et économiques (éducation, revenu, emploi), système de soins.</li>
+<li>Les soins n'expliquent que <b>10 à 15 %</b> de l'état de santé.</li>
+<li><b>Inégalités sociales de santé</b> : différences d'état de santé entre groupes sociaux, <b>socialement construites, systématiques et évitables</b>. <b>Gradient social</b> : à chaque niveau de la hiérarchie sociale correspond un niveau de santé différent, ce n'est pas une opposition riches/pauvres mais un continuum.</li>
+</ul>
+
+<h3>Mesurer : épidémiologie</h3>
+<ul>
+<li><b>Incidence</b> : nombre de <b>nouveaux cas</b> sur une période (la « caméra » : un film). Utile pour les maladies aiguës et les épidémies.</li>
+<li><b>Prévalence</b> : nombre <b>total de malades</b> (anciens et nouveaux) à un instant donné (la « photo ») <span class="s">✪</span>. Elle est <b>élevée</b> pour les maladies chroniques qui durent longtemps <span class="s">✪</span>. En France, prévalence des maladies chroniques 36,9 % en 2023.</li>
+<li><b>Mortalité</b> : nombre de décès dans une population. <b>Létalité</b> : proportion de décès <b>parmi les malades</b> (mesure la <b>gravité</b>).</li>
+<li><b>Mortalité infantile</b> (décès entre J0 et J365) <span class="s">✪</span> en 3 parties : <b>néonatale précoce</b> J0-J6 ; <b>néonatale tardive</b> J7-J27 ; <b>post-néonatale</b> J28-J364. Mortalité néonatale = précoce + tardive. <b>Mortinatalité</b> : décès in utero (≥ 22 SA ou ≥ 500 g), spontanés ou par interruption médicale de grossesse.</li>
+<li><b>Mortalité prématurée</b> : décès avant 65 ans. Causes principales : tumeurs, maladies circulatoires, respiratoires, causes externes (accidents de transport, suicides).</li>
+<li><b>Facteur de risque</b> : caractéristique ou exposition qui augmente la probabilité d'une maladie (comportemental, environnemental, biologique, social). L'identifier permet d'agir en prévention primaire.</li>
+<li><b>Surveillance</b> : recueillir, analyser, interpréter des données pour détecter précocement les menaces et guider la décision.</li>
+</ul>
+
+<h3>Prévention (détail)</h3>
+<ul>
+<li><b>Primaire</b> <span class="s">✪</span> : avant la maladie, réduit l'<b>incidence</b> <span class="s">✪</span>. Vaccination <span class="s">✪</span> (rougeole, grippe, Covid), lutte contre le tabac, alimentation équilibrée, sécurité routière. Souvent la plus efficace et la moins chère à long terme.</li>
+<li><b>Secondaire</b> <span class="s">✪</span> : maladie présente mais débutante, avant les complications. But : <b>détecter tôt</b> et améliorer le <b>pronostic</b> <span class="s">✪</span>. Dépistage ciblé selon l'âge, le sexe, les facteurs de risque <span class="s">✪</span> : sein, colorectal, HTA, VIH.</li>
+<li><b>Tertiaire</b> : malades chroniques ou graves. Réduire les complications, limiter les incapacités, améliorer la <b>qualité de vie</b> <span class="s">✪</span> : rééducation après AVC, suivi du diabète, éducation thérapeutique.</li>
+</ul>
+
+<h3>Promotion de la santé : charte d'Ottawa (1986, OMS)</h3>
+<ul>
+<li>Donner aux populations les moyens de <b>maîtriser leur santé</b> (empowerment). Texte fondateur. <b>5 axes</b> :
+<ol><li>Politiques publiques favorables à la santé</li><li>Milieux favorables (environnements sains)</li><li>Action communautaire</li><li>Développement des compétences individuelles (littératie en santé)</li><li>Réorientation des services de santé</li></ol></li>
+<li><b>Nudge</b> : incitation douce, sans contrainte, qui oriente les choix (pistes cyclables, cantines équilibrées).</li>
+</ul>
+
+<h3>Qui fait quoi ?</h3>
+<ul>
+<li><b>International</b> : <b>OMS</b> (coordination, expertise, alerte ; elle ne décide pas à la place des États ; peut déclarer une urgence de santé publique de portée internationale ; Règlement sanitaire international).</li>
+<li><b>Europe</b> : compétence des États membres, l'UE coordonne et soutient (agence ECDC).</li>
+<li><b>National</b> : ministère de la Santé (définit la politique, fixe les priorités). Agences : <b>Santé publique France</b> (surveillance, alerte), <b>HAS</b> (recommandations, évaluation, certification), <b>ANSM</b> (médicaments et produits de santé), <b>ANSES</b> (alimentation, environnement, travail), <b>EFS</b> (sang), <b>Agence de la biomédecine</b> (greffes, procréation, génétique).</li>
+<li><b>Régional</b> : <b>ARS</b> = l'État en région pour la santé (offre de soins, prévention, médico-social, crises).</li>
+<li><b>Local</b> : communes (promotion de la santé, hygiène), départements (PMI, autonomie, APA).</li>
+<li><b>Démocratie en santé</b> : loi Kouchner 2002 (démocratie sanitaire), loi Touraine 2016 (démocratie en santé). Instances : <b>CNS</b> (nationale), <b>CRSA</b> (régionale), <b>CTS</b> (territorial).</li>
+<li>Professionnels impliqués : pharmaciens (vaccination, conseil) <span class="s">✪</span>, sages-femmes, dentistes <span class="s">✪</span>, infirmiers, kinés, diététiciens, psychologues.</li>
+<li><b>Défis</b> : vieillissement (vivre longtemps mais en bonne santé), maladies chroniques, environnement, santé mentale des jeunes.</li>
+</ul>
+<div class="done"><button type="button" data-done="s4" aria-pressed="false">Marquer comme lu</button></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+<div class="head"><h2>5. Grands problèmes de santé publique</h2><span class="t">≈ 8 min</span></div>
+<p class="lead">Fiche n°4. Des chiffres à connaître et la méthode pour dire qu'un problème est « de santé publique ».</p>
+
+<div class="key"><b class="k">À retenir absolument</b>
+<ul>
+<li>Un problème de santé publique est <b>fréquent, grave, évitable, avec un impact social et des inégalités</b>.</li>
+<li><span class="s">✪</span> Solde naturel <b>négatif en 2025</b> (-6 000) : première fois depuis 80 ans. Fécondité 1,56 enfant par femme.</li>
+<li><span class="s">✪</span> Espérance de vie sans incapacité à la naissance : <b>65,9 ans (F), 64,4 ans (H)</b>.</li>
+<li><span class="s">✪</span> Alcool : <b>maximum 2 verres par jour</b>, 10 par semaine, et des jours sans alcool.</li>
+</ul></div>
+
+<h3>Quand un problème est-il « de santé publique » ?</h3>
+<ul>
+<li><b>Gravité</b> : mortalité (surtout prématurée), incapacités, handicap.</li>
+<li><b>Fréquence</b> : nombre de personnes touchées, élevé ou en hausse.</li>
+<li><b>Évitabilité</b> : il existe des moyens de prévention et d'intervention (mortalité évitable).</li>
+<li><b>Impact social et économique</b> : coûts de santé.</li>
+<li><b>Inégalités sociales</b> : fréquence plus forte chez les défavorisés.</li>
+<li><b>Écart avec les pays comparables</b> (Europe) : potentiel d'amélioration.</li>
+<li>Pour retenir un <b>facteur de risque</b> : impact démontré (<b>causalité</b>), fréquence, évitabilité.</li>
+</ul>
+
+<h3>Démographie et mortalité (France)</h3>
+<ul>
+<li>69,1 millions d'habitants au 1<sup>er</sup> janvier 2026 ; <b>22 % ont 65 ans ou plus</b>, autant que les moins de 20 ans.</li>
+<li>645 000 naissances en 2025 (-24 % par rapport à 2010), <b>1,56 enfant par femme</b> (le plus bas depuis la Seconde Guerre mondiale), 651 000 décès, <b>solde naturel négatif</b> (-6 000) <span class="s">✪</span>.</li>
+<li>Espérance de vie 2025 : femmes 85,9 ans, hommes environ 80 ans.</li>
+<li><b>Causes de décès</b> : <b>tumeurs 27 %</b> (1<sup>re</sup> cause, hommes et femmes), <b>maladies cardiovasculaires 21 %</b> (2<sup>e</sup>), puis maladies respiratoires, accidents, suicides.</li>
+<li><b>Mortalité prématurée</b> : 15 % des décès en 2024, plus d'hommes (comportements à risque), très évitable. Par cause : tumeurs 36 % <span class="s">✪</span>, causes externes 16 % <span class="s">✪</span>, maladies cardiovasculaires 12 % <span class="s">✪</span>.</li>
+<li><b>Mortalité infantile</b> : environ 4 pour 1 000 naissances vivantes (4,1 en 2024), qui ne diminue plus après une baisse majeure au XX<sup>e</sup> siècle. Indicateur classique de comparaison des systèmes de santé.</li>
+</ul>
+
+<h3>Santé perçue et morbidité</h3>
+<ul>
+<li><b>Mesure par 3 questions</b> (minimum européen) : santé perçue, maladie chronique, limitation d'activité depuis au moins 6 mois. Elle prédit bien la consommation de soins et la mortalité.</li>
+<li>69 % des 16 ans et plus se déclarent en bonne santé (plus les hommes). <b>Paradoxe</b> : les femmes vivent plus longtemps mais se déclarent en moins bonne santé.</li>
+<li>Maladie chronique déclarée : moins de 15 % des 16-24 ans, 75 % des 85 ans et plus.</li>
+<li>Causes de morbidité du sujet âgé : problèmes articulaires <span class="s">✪</span>, cardiovasculaires (hypertension 35 %), diabète <span class="s">✪</span>, respiratoires (asthme, BPCO) <span class="s">✪</span>.</li>
+<li><b>EVSI</b> (espérance de vie sans incapacité à la naissance) : <b>65,9 ans femmes, 64,4 ans hommes</b> <span class="s">✪</span>. Enjeu : rapprocher l'EVSI de l'espérance de vie.</li>
+</ul>
+
+<h3>Cancers</h3>
+<ul>
+<li>Plus de <b>400 000 nouveaux cas par an</b> (plus chez les hommes). <b>1<sup>re</sup> cause de mortalité</b> : 173 000 décès en 2024 (27 %), dont 55 % d'hommes <span class="s">✪</span>.</li>
+<li><b>Les plus fréquents</b> : femme = <b>sein</b> (environ 61 000/an) <span class="s">✪</span>, colorectal, poumon <span class="s">✪</span> ; homme = <b>prostate</b> (environ 60 000/an) <span class="s">✪</span>, poumon, colorectal <span class="s">✪</span>.</li>
+<li><b>Les plus mortels</b> : femme = sein &gt; poumon &gt; colorectal ; homme = <b>poumon</b> &gt; colorectal &gt; prostate.</li>
+<li><b>Facteurs évitables</b> : tabac environ 20 % des cancers, alcool 8 %, alimentation déséquilibrée 5 %, surpoids 5 %, infections (HPV) 4 %, expositions professionnelles 3,6 %, UV 3 %. <b>40 % des cancers sont évitables</b> (environ 142 000 cas par an).</li>
+<li><b>Dépistages organisés</b> (participation insuffisante) : colorectal 34 % (objectif 45 %), <b>sein 56 % (objectif 70 %)</b>, col de l'utérus 59 % (objectif 80 %).</li>
+</ul>
+
+<h3>Maladies chroniques</h3>
+<ul>
+<li><b>HTA</b> : 1 adulte sur 3 ; <b>1 hypertendu sur 2 l'ignore</b>, 1 sur 4 seulement a une pression contrôlée. Facteur de risque d'AVC, d'insuffisance cardiaque, de maladie rénale.</li>
+<li><b>AVC</b> : létalité à 28 jours 48 % pour l'hémorragique, 15 % pour l'ischémique. 1<sup>re</sup> cause de handicap moteur de l'adulte, 2<sup>e</sup> cause de démence. Le délai de prise en charge est capital.</li>
+<li><b>Diabète</b> : 5,3 % de la population traitée (plus de 3,5 millions), <b>type 2 &gt; 90 %</b> (lié aux modes de vie). Complications par atteinte de la microcirculation : pied diabétique, amputation, infarctus, AVC, insuffisance rénale. Enjeu de <b>prévention tertiaire</b> : suivi insuffisant.</li>
+<li><b>Santé mentale</b> : 14 % des dépenses de santé (psychiatrie et psychotropes). Épisode dépressif caractérisé (EDC) : 12,5 % des 18-85 ans en 2021, <b>2 fois plus chez les femmes</b> <span class="s">✪</span>, <b>plus forte hausse chez les 18-24 ans</b> <span class="s">✪</span>.</li>
+<li><b>Alzheimer</b> : 70 % des démences, 1,2 million de personnes touchées en 2016, 2 fois plus de femmes, hausse de la prévalence à partir de 60 ans.</li>
+<li><b>VIH</b> : 180 000 personnes en 2022, 5 000 découvertes de séropositivité par an. Populations : hommes ayant des rapports avec des hommes nés en France, femmes et hommes hétérosexuels nés à l'étranger.</li>
+</ul>
+
+<h3>Comportements</h3>
+<ul>
+<li><b>Tabac</b> : 1 adulte sur 4 fume (18 % quotidiennement), gradient social, seules 45 % des femmes arrêtent pendant la grossesse. <b>68 000 décès par an</b>.</li>
+<li><b>Alcool</b> : 41 000 décès par an (30 000 hommes). 8 % de consommateurs quotidiens. <b>Repères</b> : pas plus de <b>10 verres standard par semaine</b>, <b>pas plus de 2 par jour</b> <span class="s">✪</span>, des jours sans alcool. <b>1 verre standard = 10 g d'alcool pur</b> (un demi de bière = un verre d'alcool fort). 22 % des adultes dépassent les repères. Rester sous le repère réduit le risque mais ne l'annule pas.</li>
+<li><b>Obésité</b> : IMC &gt; 30 (surpoids : 25 à 30). 46 % des adultes sont en surpoids ou obèses, prévalence de l'obésité 15 %, plus touchés chez les moins favorisés.</li>
+<li>31 % pratiquent quotidiennement 30 min de marche ou de vélo.</li>
+</ul>
+<div class="done"><button type="button" data-done="s5" aria-pressed="false">Marquer comme lu</button></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+<div class="head"><h2>6. Sécurité et surveillance sanitaires</h2><span class="t">≈ 8 min</span></div>
+<p class="lead">Fiche : Sécurité et surveillance sanitaires. Avec un calcul de risque relatif qui peut tomber.</p>
+
+<div class="key"><b class="k">À retenir absolument</b>
+<ul>
+<li><b>Sécurité sanitaire</b> = prévenir, détecter, gérer les risques. <b>Surveillance</b> = recueillir, analyser, interpréter pour <b>agir</b>.</li>
+<li><span class="s">✪</span> <b>Risque relatif</b> : savoir le calculer (voir l'exemple).</li>
+<li><b>38 maladies à déclaration obligatoire</b> (36 infectieuses + 2 non infectieuses : mésothéliome, saturnisme de l'enfant).</li>
+<li><span class="s">✪</span> Règlement sanitaire international (2005) : <b>196 États</b>, déclenche l'<b>USPPI</b>.</li>
+</ul></div>
+
+<h3>Notions</h3>
+<ul>
+<li><b>Sécurité sanitaire</b> : ensemble des actions pour <b>prévenir, détecter, gérer</b> les risques sanitaires (biologiques, chimiques, alimentaires, environnementaux). Démarche proactive.</li>
+<li><b>Surveillance</b> (OMS) : collecte, analyse et interprétation <b>continues</b> de données pour détecter précocement un danger. Elle doit conduire à une <b>action</b>.</li>
+<li><b>Surveillance vs veille</b> : surveillance = phénomène connu (exemple : une MDO), système structuré, logique de <b>mesure</b>. Veille = détecter l'<b>émergence ou l'inhabituel</b> (nouveau virus), recherche large, logique d'<b>alerte</b>.</li>
+<li><b>Types de surveillance</b> : épidémiologique (grippe, rougeole, Covid), <b>pharmacovigilance</b> (effets indésirables des médicaments après mise sur le marché, ANSM), environnementale (air, eau, canicules).</li>
+<li><b>Pourquoi les risques augmentent</b> : mondialisation des échanges, concentration urbaine, nouveaux médicaments, attentes de la population (principe de précaution).</li>
+<li><b>Critères pour agir</b> : nombre de cas, gravité (années de vie perdues : DALY, QALY), coût, progression rapide, risque d'extension, existence de mesures efficaces.</li>
+</ul>
+
+<h3>Maladies à déclaration obligatoire (MDO)</h3>
+<ul>
+<li>38 maladies en 2023. Liste fixée par <b>décret du ministre de la Santé après avis du HCSP</b>.</li>
+<li><b>33</b> nécessitent une <b>intervention urgente</b> (locale, nationale ou internationale) <b>et</b> une surveillance ; <b>5</b> nécessitent seulement une surveillance : infection par le <b>VIH</b>, <b>hépatite B aiguë</b>, <b>tétanos</b>, <b>mésothéliome</b> (et saturnisme de l'enfant, à vérifier <b>(?)</b>).</li>
+<li>Exemples : botulisme, choléra, Covid, dengue, diphtérie, fièvre typhoïde, légionellose, listériose, méningocoque, paludisme, peste, polio, rage, rougeole, TIAC, tuberculose, Zika.</li>
+</ul>
+
+<h3>OMS, RSI et urgences internationales</h3>
+<ul>
+<li>L'OMS surveille, identifie les menaces, coordonne la réponse, <b>sans se substituer aux États</b> (subsidiarité).</li>
+<li><b>Règlement sanitaire international (RSI, 2005)</b> : cadre <b>juridiquement contraignant</b> pour 196 États. Notification à l'OMS de tout événement pouvant constituer une urgence.</li>
+<li><b>USPPI</b> (urgence de santé publique de portée internationale) : déclarée par le <b>Directeur général de l'OMS</b> sur avis d'un comité d'urgence. Liste : <b>2009</b> grippe A(H1N1) ; <b>2014</b> poliomyélite <span class="s">✪</span> (toujours active) et <b>Ebola</b> Afrique de l'Ouest ; <b>2016</b> Zika ; <b>2019</b> Ebola (Kivu, RDC) ; <b>2020</b> Covid-19 ; <b>2022</b> mpox ; <b>2024</b> mpox (levée en 2025).</li>
+</ul>
+
+<h3>Acteurs en France</h3>
+<ul>
+<li><b>Ministère de la Santé</b> : pilote, fixe les priorités, décide en crise (DGS, centre CORRUSS).</li>
+<li><b>Santé publique France</b> : surveillance, détection précoce, alerte, <b>stocks stratégiques</b>, <b>réserve sanitaire</b> <span class="s">✪</span>.</li>
+<li><b>ANSES</b> : évalue les risques (alimentation, environnement, travail). <b>ANSM</b> : sécurité du médicament, pharmacovigilance. HAS : événements indésirables associés aux soins.</li>
+<li><b>ARS</b> : mise en œuvre régionale, ARS de zone assiste le préfet de zone. Professionnels de santé : détection, signalement, vigilances (pharmaco-, infectiovigilance).</li>
+<li><b>ORSEC</b> : plan général de sécurité civile, sous l'autorité du <b>préfet</b>, tous types de catastrophes. <b>ORSAN</b> : plan <b>sanitaire</b> du système de santé (afflux de patients, épidémies, risques NRC, climatiques), piloté par le ministère de la Santé ; s'active en appui d'ORSEC.</li>
+</ul>
+
+<h3>Enquête : le risque relatif</h3>
+<ul>
+<li><b>Taux d'attaque</b> (TA) = nombre de malades / nombre de personnes de ce groupe. <b>Risque relatif</b> RR = <span class="eq">TA exposés / TA non exposés</span>. RR &gt; 1 : l'exposition augmente le risque ; RR = 1 : pas d'association ; RR &lt; 1 : protection.</li>
+<li><b>Exemple EHPAD</b> : 40 résidents ont mangé le repas commun, 12 malades ; 20 n'y ont pas participé, 2 malades. TA exposés = 12/40 = 30 %, TA non exposés = 2/20 = 10 %. <b>RR = 0,30 / 0,10 = 3</b> : les participants ont un risque 3 fois plus élevé <span class="s">✪</span>.</li>
+<li><b>Exemple lycée</b> : club de théâtre (100 élèves, 25 grippes = 25 %) contre hors club (400 élèves, 40 grippes = 10 %). <b>RR = 2,5</b> <span class="s">✪</span>.</li>
+</ul>
+
+<h3>Canicules</h3>
+<ul>
+<li><b>Pic de chaleur</b> : épisode bref (24-48 h) nettement au-dessus des normales. <b>Vague de chaleur</b> : plusieurs jours, définie à l'échelle <b>nationale</b> <span class="s">✪</span>. <b>Canicule</b> : températures élevées <b>jour et nuit</b>, au moins <b>3 jours</b>, risque pour les personnes fragiles, définie à l'échelle <b>départementale</b>.</li>
+<li>Surveillance : météo, urgences, décès (réseau OSCOUR), populations à risque. Elle permet de déclencher des plans de prévention avant les effets sanitaires.</li>
+</ul>
+<div class="done"><button type="button" data-done="s6" aria-pressed="false">Marquer comme lu</button></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+<div class="head"><h2>7. Infections par voie respiratoire</h2><span class="t">≈ 8 min</span></div>
+<p class="lead">Fiche : Infections de la voie respiratoire. Peu de ✪ lus mais les notions (transmission, masques, R0) sont les plus « faciles » à faire tomber en QCM.</p>
+
+<div class="key"><b class="k">À retenir absolument</b>
+<ul>
+<li>On parle désormais de <b>particules respiratoires</b> (plus de « gouttelettes » vs « aérosols » stricts).</li>
+<li><span class="s">✪</span> Contagiosité de la grippe/Covid : <b>2 à 3 jours avant</b> les symptômes jusqu'à 5-7 jours après.</li>
+<li><b>FFP2 = 94 %</b>, FFP3 = 99 %, FFP1 = 80 % de filtration ; masque chirurgical = protège les autres, pas contre l'inhalation.</li>
+<li><span class="s">✪</span> R0 : cas secondaires dans une population naïve, sans mesure.</li>
+</ul></div>
+
+<h3>Agents et transmission</h3>
+<ul>
+<li>Agent infectieux : bactérie, virus, parasite, champignon, prion. Réservoir <b>humain</b> (le plus fréquent), <b>animal</b> (rage, peste, brucellose) ou <b>environnemental</b> (sol : tétanos ; air : aspergillose ; eau : légionellose).</li>
+<li>Voies : respiratoire, mains (<b>manuportage</b>), sexuelle, sanguine, verticale (mère-enfant), <b>vecteur</b> (eau, moustique). Les <b>surfaces contaminées</b> relaient le manuportage <span class="s">✪</span>.</li>
+<li><b>Ancienne distinction</b> : gouttelettes (&gt; 10 µm, tombent vite, 1 à 2 m, atteignent muqueuses, ex. grippe, rhinovirus) et aérosols (&lt; 5 µm, restent en suspension, inhalation profonde, ex. tuberculose). <b>Nouvelle approche (2024)</b> : un <b>continuum</b> de particules formant un nuage turbulent ; certaines sont infectantes (<b>PRI</b>). Elles contaminent en champ proche par <b>exposition directe des muqueuses</b> (nez, bouche, yeux : grippe, VRS, Covid, méningocoque) <span class="s">✪</span> ou par <b>inhalation</b> (tuberculose) <span class="s">✪</span>.</li>
+<li><b>Risque d'exposition dépend de</b> : la personne infectée <span class="s">✪</span>, la personne exposée <span class="s">✪</span>, les <b>circonstances</b> <span class="s">✪</span> (durée, distance, ventilation, chant, procédures), l'environnement.</li>
+</ul>
+
+<h3>Contagiosité</h3>
+<ul>
+<li><b>Période d'incubation</b> : délai entre contamination et signes (Covid : 2 à 14 j, en moyenne 4 à 7 j). Environ 50 % de la transmission est <b>pré-symptomatique</b>. Contagiosité : <b>2 à 3 jours avant</b> les symptômes <span class="s">✪</span> jusqu'à <b>5 à 7 jours après</b> <span class="s">✪</span>.</li>
+<li><b>R0 (taux de reproduction de base)</b> <span class="s">✪</span> : nombre moyen de nouveaux cas causés par <b>un seul cas</b> contagieux dans une <b>population naïve</b> (non immunisée) <b>sans mesure de prévention</b>. <b>Re (effectif)</b> : même chose avec immunité et/ou mesures. <b>Taux d'attaque</b> : proportion d'infectés parmi les exposés.</li>
+<li><b>Ordre de grandeur</b> : rougeole 12-18, coqueluche 12-17, diphtérie 6-7, rubéole 5-7, oreillons 4-7, VIH 2-5, grippe 2-3 (1,3-1,8 saisonnière), Ebola 1,3-2.</li>
+<li><b>Couverture vaccinale</b> haute = moins de risque de rencontrer un malade, même pour un non-immunisé (immunité de groupe).</li>
+<li>Survie sur les surfaces : de quelques heures à plusieurs jours selon le matériau (plastique, acier plus longtemps que carton ou cuivre).</li>
+</ul>
+
+<h3>Procédures à risque et ventilation</h3>
+<ul>
+<li><b>Procédures générant des aérosols (PGA)</b> <span class="s">✪</span> : intubation <span class="s">✪</span>, réanimation cardio-pulmonaire, ventilation manuelle au masque, fibroscopie bronchique, trachéotomie, extubation, ventilation non invasive, aspirations.</li>
+<li>Ventilation : débit minimal d'air neuf défini par le Code du travail (au moins 22 m³/h par personne, idéalement 50 m³/h <b>(?)</b>), CO<sub>2</sub> &lt; 1 300 ppm. Plus le renouvellement d'air est élevé, plus la dilution des particules est rapide.</li>
+</ul>
+
+<h3>Masques</h3>
+<div class="tw"><table class="d">
+<tr><th></th><th>Masque chirurgical / médical</th><th>FFP (appareil de protection respiratoire)</th></tr>
+<tr><td>Rôle</td><td><b>Barrière à l'émission</b> par le porteur ; protège ses muqueuses des projections ; <b>pas de protection contre l'inhalation</b> (fuites au visage)</td><td>Protège <b>le porteur</b> contre l'inhalation de particules</td></tr>
+<tr><td>Norme</td><td>NF EN 14683 : type I (≥ 95 % filtration bactérienne), type II (≥ 98 %), type IIR (résiste aux projections, blocs opératoires)</td><td>EN 149 : <b>FFP1 80 %</b>, <b>FFP2 94 %</b> (privilégié à l'hôpital), <b>FFP3 99 %</b> des particules de 0,6 µm</td></tr>
+<tr><td>Durée</td><td><b>3 à 4 heures</b> <span class="s">✪</span> max, <b>usage unique</b> <span class="s">✪</span></td><td>8 heures max, changer si humide ou retiré</td></tr>
+</table></div>
+<ul>
+<li>FFP : ajuster, <b>vérifier l'étanchéité à chaque port</b>, FHA avant et après. Ne pas toucher le masque pendant l'usage. Retrait par les liens (le devant est contaminé).</li>
+<li><b>Gestes barrières</b> : se couvrir nez et bouche (coude ou mouchoir à usage unique), hygiène des mains, ne pas toucher le visage, masque en cas de symptômes en milieu confiné.</li>
+</ul>
+
+<h3>Précautions complémentaires à l'hôpital</h3>
+<ul>
+<li>Toujours en plus des <b>précautions standard</b>. Trois niveaux : <b>simples</b> (chambre individuelle, masque médical), <b>renforcées</b> (FFP2 ou masque médical selon situation), <b>maximales</b> (chambre à pression négative, FFP2).</li>
+<li>Choix selon trois paramètres : <b>pathogène</b> (types A, B, C selon contagiosité, gravité, traitement/vaccin), <b>exposition</b> (faible : patient masqué ou contact &lt; 15 min ; modérée : contact &gt; 15 min ; forte : PGA à risque élevé), <b>ventilation</b> conforme ou non.</li>
+<li><b>Durée</b> : méningocoque jusqu'à 24 h après le début de l'antibiothérapie ; coqueluche 72 h (azithromycine) ou 5 jours (clarithromycine) ; grippe jusqu'à 6-7 jours après le début des signes <span class="s">✪</span>.</li>
+</ul>
+<div class="done"><button type="button" data-done="s7" aria-pressed="false">Marquer comme lu</button></div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+<div class="head"><h2>8. Infections de contact et hygiène</h2><span class="t">≈ 6 min</span></div>
+<p class="lead">Fiche : Infections de contact (V2). Surtout l'hygiène des mains et les infections associées aux soins.</p>
+
+<div class="key"><b class="k">À retenir absolument</b>
+<ul>
+<li>Les <b>précautions standard</b> sont la base : sans elles, les précautions complémentaires sont inefficaces <span class="s">✪</span>.</li>
+<li><b>Hygiène des mains</b> : friction hydro-alcoolique (FHA) en milieu de soins ; savon à la maison et dans la communauté.</li>
+<li>Infection associée aux soins (IAS) : <b>absente à l'admission</b>, apparue ≥ 48 h après ou selon l'incubation.</li>
+</ul></div>
+
+<h3>Définitions</h3>
+<ul>
+<li><b>Infection associée aux soins (IAS)</b> : survient au cours ou au décours d'une prise en charge (diagnostique, thérapeutique, préventive...), ni présente ni en incubation au début, délai <b>≥ 48 h</b> ou incubation du germe. <b>Infection nosocomiale</b> : survient lors d'un séjour dans un établissement de santé.</li>
+<li><b>Flore commensale</b> (sur la peau, muqueuses, intestin ; non pathogène sauf <b>pathogène opportuniste</b>), flore symbiotique (microbiote intestinal : 100 000 milliards de bactéries, digestion, vitamines, immunité), flore saprophyte.</li>
+<li><b>Pathogènes stricts</b> : contagieux, voie et réservoir définis. <b>Pathogènes opportunistes</b> : profitent d'un déséquilibre (antibiotiques), d'une plaie, d'un affaiblissement immunitaire ; infection non contagieuse directement mais antibiorésistance transmissible.</li>
+</ul>
+
+<h3>Transmission</h3>
+<ul>
+<li><b>Contact direct</b> (sang, sécrétions, peau, baisers, sexuel) ou <b>indirect</b> (mains, matériel, linge, environnement, vecteurs, aliments). Gouttelettes, aérosols : voie respiratoire.</li>
+<li><b>Défenses de l'organisme</b> : 1<sup>re</sup> ligne = peau, cils, muqueuses, larmes, mucus, pH gastrique (≈ 1) ; 2<sup>e</sup> = protections chimiques ; 3<sup>e</sup> = cellules immunitaires.</li>
+<li><b>Origines d'une IAS</b> : <b>hétéro-infection</b> (d'un patient à un autre), <b>xéno-infection</b> (apportée de l'extérieur : soignant, visiteur), <b>exo-infection</b> (<b>matériel défectueux</b> ou mal manipulé : filtre à air, autoclave) <span class="s">✪</span>. Auto-infection : flore du patient lui-même.</li>
+<li><b>Chaîne</b> : agent + mode de transmission + sujet réceptif + facteurs favorisants. Le <b>manuportage</b> explique environ <b>30 %</b> des IAS, l'environnement environ 5 %.</li>
+<li><b>Résistance aux désinfectants</b> : virus nus (hépatite A) résistants, enveloppés (rotavirus ?) fragiles ; bactéries Gram- plus résistantes ; spores de <i>Clostridioides difficile</i> résistantes.</li>
+</ul>
+
+<h3>Hygiène des mains</h3>
+<ul>
+<li><b>Lavage au savon (détersion)</b> : élimine les salissures, peu d'action sur les germes ; sans alcool, besoin d'eau et d'essuyage ; moyen le plus répandu dans la communauté.</li>
+<li><b>Friction hydro-alcoolique (FHA)</b> : <b>désinfection</b> des mains, rapide, pas d'eau, bien tolérée, moyen surtout utilisé en <b>milieu médical</b> <span class="s">✪</span>. Mains <b>propres et sèches</b> pour être efficace ; frictionner jusqu'à séchage complet, respecter les temps.</li>
+<li><b>Pré-requis</b> : <b>ongles courts</b> <span class="s">✪</span>, pas de bijoux ni de vernis.</li>
+<li><b>Quand</b> (moments OMS) : avant de toucher le patient, avant un geste aseptique, après exposition à un liquide biologique <span class="s">✪</span>, après avoir touché le patient, après contact avec son environnement.</li>
+<li>Pour tout lieu, tout soin, tout patient, tout professionnel : hygiène des mains systématique (recommandations SF2H).</li>
+</ul>
+
+<h3>Autres mesures</h3>
+<ul>
+<li><b>Antisepsie de la peau</b> <span class="s">✪</span> avant un geste invasif, <b>« on ne peut désinfecter que ce qui est propre »</b> : toujours nettoyer d'abord. Respecter les conditions de stockage <span class="s">✪</span>.</li>
+<li><b>Bionettoyage</b> : procédé destiné à réduire la contamination biologique des surfaces, norme NF X50-790 (1995) <span class="s">✪</span>. Stérilisation ou désinfection des dispositifs médicaux <span class="s">✪</span>.</li>
+<li>Équipements de protection individuelle selon le soin ; gestion des excreta ; gestion du linge.</li>
+<li>Vaccination du personnel (grippe, Covid, VRS, rotavirus, pneumocoque).</li>
+<li><b>Semmelweis (1846-47)</b>, maternité de Vienne : fièvre puerpérale, mortalité 13 % dans le service où des étudiants faisaient des autopsies, 3 % chez les sages-femmes. Il impose le lavage des mains à l'eau de Javel : mortalité en nette baisse. Il est rejeté (théorie des miasmes, médecins refusant d'être « responsables », produits abrasifs). Les mêmes freins existent encore aujourd'hui.</li>
+<li>Charte d'Ottawa adaptée à l'hygiène par le HCSP (5 axes, voir fiche 4).</li>
+</ul>
+<div class="done"><button type="button" data-done="s8" aria-pressed="false">Marquer comme lu</button></div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+<div class="head"><h2>9. Santé dans le monde</h2><span class="t">≈ 8 min</span></div>
+<p class="lead">Fiche n°11. Aucun ✪ lu sur cette fiche récente (peu d'annales dessus) : lecture rapide, essentiel seulement.</p>
+
+<div class="key"><b class="k">À retenir absolument</b>
+<ul>
+<li><b>Indétectable = intransmissible</b> pour le VIH <span class="s">✪</span>.</li>
+<li><b>Seuil d'immunité collective = 1 − 1/R0</b> (rougeole : 92-95 %, 2 doses).</li>
+<li><b>Variole</b> : seule maladie humaine éradiquée (1980).</li>
+<li><b>Antibiorésistance</b> : cause majeure de décès, sélection par la pression antibiotique, approche <b>One Health</b>.</li>
+</ul></div>
+
+<h3>Panorama</h3>
+<ul>
+<li>Espérance de vie mondiale 76,3 ans (femmes) et 71,5 ans (hommes). Gain historique grâce à l'<b>hygiène, l'eau potable, la nutrition</b>, puis vaccins et antibiotiques (les antibiotiques loin derrière l'hygiène).</li>
+<li><b>Double fardeau</b> dans les pays à revenu faible ou intermédiaire : maladies infectieuses + maladies non transmissibles (cardiovasculaires, cancers, diabète, BPCO liées au tabac). 2/3 des décès sont liés aux maladies non transmissibles.</li>
+<li>Maladies infectieuses : 7,7 millions de décès associés à 33 bactéries, 1 décès sur 8 ; <i>Staphylococcus aureus</i> (1,1 M) et <i>E. coli</i> en tête. Enfants de moins de 5 ans : 4,8 millions de décès en 2023 (contre 12,8 M en 1990), causes : pneumonies, diarrhées, paludisme, infections néonatales.</li>
+<li><b>Covid</b> : virus très contagieux mais peu létal, nombre absolu de décès énorme (14,9 M de décès en excès en 2020-2021). Un virus très létal (Ebola) se propage moins, les malades mourant avant de transmettre : <b>mortalité, contagiosité et épidémicité sont des concepts distincts</b>.</li>
+<li>2,1 milliards de personnes sans eau potable gérée en sécurité.</li>
+</ul>
+
+<h3>VIH dans le monde</h3>
+<ul>
+<li>41 millions de personnes vivant avec le VIH (53 % de femmes), 1,2 M de nouvelles infections (-42 % depuis 2010), 570 000 décès (-57 %), 32,1 M sous antirétroviraux.</li>
+<li><b>Cible 95-95-95</b> : 95 % connaissent leur statut, 95 % de ceux-ci sont traités, 95 % des traités ont une charge virale indétectable. Réalité : 88 %, 78 %, 74 %.</li>
+<li><b>Indétectable = intransmissible</b> <span class="s">✪</span> (études HPTN 052 : -96 % de transmission ; PARTNER2 : 0 transmission). Traitement de tous d'emblée : bénéfice individuel et collectif.</li>
+<li><b>PrEP</b> : traitement préventif avant exposition ; nouvelle forme <b>injectable tous les 6 mois</b> (lénacapavir), recommandée par l'OMS en juillet 2025.</li>
+<li>Histoire : découverte en 1981, inhibiteurs de protéase en 1995-1996 qui transforment le pronostic.</li>
+</ul>
+
+<h3>Tuberculose et paludisme</h3>
+<ul>
+<li><b>Tuberculose</b> : 10,7 M de nouveaux cas, 1,23 M de décès ; <b>Inde 25 % des cas</b> ; 8 pays = 2/3 des cas. Traitement : <b>6 mois d'antibiotiques</b> après diagnostic. Facteurs : dénutrition, VIH, diabète, tabac, alcool, promiscuité, incarcération. Tuberculose résistante : schéma BPaLM (6 mois, tout oral). <b>BCG</b> : protège l'enfant des formes graves (méningite, miliaire), peu l'adulte, fortement recommandé en France selon la fiche. Objectifs 2030 de l'OMS non atteints.</li>
+<li><b>Paludisme</b> : 282 M de cas, 610 000 décès, ~95 % en Afrique, surtout enfants de moins de 5 ans. <i>Plasmodium falciparum</i>, transmis par la <b>piqûre de l'anophèle femelle</b>. Prévention : <b>moustiquaires imprégnées</b>, pulvérisations, chimio-prévention saisonnière (Sahel), femmes enceintes. Diagnostic par TDR, traitement par <b>combinaisons à base d'artémisinine (CTA)</b>, artésunate IV si forme grave. <b>Vaccins</b> RTS,S (2021) et R21 (2023). Menaces : résistance à l'artémisinine et aux insecticides, moustique invasif urbain, baisse de l'aide internationale.</li>
+</ul>
+
+<h3>Autres maladies</h3>
+<ul>
+<li><b>Hépatites</b> : 1,3 M de décès, 254 M de porteurs chroniques du VHB (surtout Asie), 50 M de VHC. Vaccin VHB efficace, dose à la naissance.</li>
+<li><b>Choléra et diarrhées</b> : traitement = <b>réhydratation</b> ; antibiotiques seulement pour les surinfections ; vaccin oral. <b>Maladies tropicales négligées</b> : dengue, schistosomiase, filarioses, lèpre, rage (mortelle une fois les symptômes apparus)...</li>
+<li><b>Polio</b> : 52 cas sauvages en 2025 (Pakistan, Afghanistan), 2 sérotypes sauvages sur 3 éradiqués. Nouveau défi : poliovirus dérivés de souches vaccinales dans les zones à faible couverture.</li>
+</ul>
+
+<h3>Vaccination</h3>
+<ul>
+<li>1796 Jenner (variole), 1885 Pasteur (rage), 1967 programme intensifié de l'OMS, <b>1980 variole éradiquée</b> (seule maladie humaine éradiquée). 154 M de vies sauvées en 50 ans, dont 60 % grâce au vaccin rougeole. Les antibiotiques soignent mais ne font pas disparaître une maladie.</li>
+<li><b>Immunité collective</b> : au-delà d'un seuil de personnes immunisées, le pathogène ne circule plus (protège les non-vaccinables). <b>Seuil = 1 − 1/R0</b>. Rougeole (R0 12-18) : 92-95 % avec 2 doses ; coqueluche 92-94 % ; polio 80-86 % ; grippe saisonnière 25-45 %.</li>
+<li>Couverture mondiale : DTC 3 doses 85 %, rougeole 1<sup>re</sup> dose 84 %, 2<sup>e</sup> dose 77 % ; 13,5 M d'enfants « zéro dose ». Rougeole : 10,3 M de cas en 2023.</li>
+<li><b>France</b> : <b>11 vaccins obligatoires</b> pour le nourrisson depuis <b>2018</b> (contre 3 : DTP) ; vaccin HPV gratuit en 5<sup>e</sup> depuis 2023 ; méningocoques B et ACWY obligatoires en 2025. Obligation <b>sans sanction pénale</b>.</li>
+<li><b>Modèle des 3 C</b> de l'hésitation vaccinale : <b>Confiance</b>, <b>Complaisance</b> (maladie perçue comme rare ou bénigne), <b>Commodité</b> (accès). <b>Wakefield</b> (1998, fraude, rétractée en 2010) : faux lien ROR-autisme.</li>
+<li><b>Gavi</b> : alliance qui finance les vaccins des pays à faible revenu (achats groupés).</li>
+</ul>
+
+<h3>Antibiorésistance</h3>
+<ul>
+<li><b>Définition</b> : bactéries qui ne sont plus tuées par les antibiotiques (mutation ou acquisition de gènes, ex. plasmides BLSE, carbapénémases). <b>Pression de sélection</b> : chaque antibiotique tue les souches sensibles et laisse la place aux résistantes.</li>
+<li><b>Chiffres</b> : 1/6 des infections confirmées sont résistantes aux antibiotiques usuels (2023). 1,14 M de décès <b>attribuables</b> (1990-2021, baisse de 50 % chez les moins de 5 ans, hausse de 80 % chez les 70 ans et plus) ; 4,71 M de décès <b>associés</b>. Prévision 2050 : 1,91 M de décès attribuables par an.</li>
+<li><b>Surconsommation</b> : environ la moitié des prescriptions humaines sont inutiles ou inadaptées (infection virale, durées trop longues). 73 % des antimicrobiens vendus dans le monde sont destinés aux animaux d'élevage. France : consommation parmi les plus élevées d'Europe. À l'opposé, <b>manque d'accès</b> dans les pays pauvres (plus de décès faute d'antibiotiques que par résistance).</li>
+<li><b>Classification OMS</b> : <b>Access</b> (1<sup>re</sup> intention, spectre étroit : amoxicilline) ; <b>Watch</b> (C3G, fluoroquinolones, macrolides, plus de risque de sélection) ; <b>Reserve</b> (dernier recours : colistine). Objectif : 70 % d'Access.</li>
+<li><b>One Health</b> : santé humaine, animale et environnementale liées (FAO, OMSA, PNUE). Exemple : gène <b>mcr-1</b> (résistance à la colistine) découvert chez le porc en Chine en 2015 puis chez l'humain.</li>
+<li><b>Bon usage</b> : indication juste, spectre étroit, durée courte, réévaluation à 48-72 h, tests rapides (TROD angine, bandelette urinaire). Hygiène des mains, vaccins, eau et assainissement.</li>
+</ul>
+
+<h3>Émergences, OMS</h3>
+<ul>
+<li>60 % des maladies infectieuses émergentes sont des <b>zoonoses</b> (VIH : primates ; Ebola : chauves-souris ; MERS : dromadaire). Causes : déforestation, élevage intensif, commerce d'animaux, urbanisation. Le changement climatique favorise les moustiques vecteurs (dengue, chikungunya, <i>Aedes albopictus</i> en France).</li>
+<li><b>OMS</b> : créée le <b>7 avril 1948</b>, agence de l'ONU à Genève. <b>Constitution (1946)</b> : définition de la santé. Rôle : surveillance et alerte (RSI), normes, liste des médicaments essentiels (1977), classification internationale des maladies (CIM) <span class="s">✪</span>. Peu de pouvoir politique, financements insuffisants.</li>
+<li><b>« La santé pour tous en l'an 2000 »</b> : esprit d'<b>Alma-Ata</b> (1978) : soins de santé primaires, participation des communautés, eau et assainissement, vaccination, médicaments essentiels. Réaffirmé à Astana en 2018.</li>
+<li>Objectifs du Millénaire (OMD 6 : VIH, paludisme) puis ODD, cible 3.3 : mettre fin aux épidémies de sida, tuberculose, paludisme.</li>
+<li><b>RSI</b> : 1<sup>er</sup> en 1969 (choléra, peste, fièvre jaune), révisé en 2005, amendé en 2025. <b>Accord sur les pandémies</b> adopté le 20 mai 2025 (One Health, transfert de technologies).</li>
+</ul>
+<div class="done"><button type="button" data-done="s9" aria-pressed="false">Marquer comme lu</button></div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+<div class="head"><h2>10. Les pionniers</h2><span class="t">≈ 5 min</span></div>
+<p class="lead">Fiche n°2. Peu de ✪ mais des questions du type « qui a fait quoi ». Retenir un personnage = une idée.</p>
+
+<div class="tw"><table class="d">
+<tr><th>Qui</th><th>Quand</th><th>Apport (à retenir)</th></tr>
+<tr><td>Hippocrate, Rome</td><td>Antiquité</td><td>Lien santé et environnement ; aqueducs, égouts, bains. Quarantaines et <b>lazarets</b> (XIV<sup>e</sup>, contre la peste).</td></tr>
+<tr><td><b>Ambroise Paré</b></td><td>1509-1590</td><td>Chirurgie plus douce : plus d'huile bouillante sur les plaies par arme à feu <span class="s">✪</span>, <b>ligature des artères</b> à la place de la cautérisation. Écrit en français.</td></tr>
+<tr><td><b>John Graunt</b> †</td><td>1662</td><td>Analyse les <b>Bills of mortality</b> de Londres : on peut comprendre la santé d'une population par les <b>chiffres</b>. Début de la démographie sanitaire.</td></tr>
+<tr><td><b>Lady Mary Wortley Montagu</b></td><td>1718-1721</td><td>Rapporte d'Istanbul la <b>variolisation</b> (inoculation du pus d'une forme bénigne) et la fait connaître aux élites britanniques <span class="s">✪</span> : rôle de plaidoyer.</td></tr>
+<tr><td><b>James Lind</b></td><td>1747</td><td>Essai comparatif sur le <b>scorbut</b> (12 marins, 6 traitements) : oranges et citrons gagnent. Ancêtre de l'essai clinique, mais sans randomisation.</td></tr>
+<tr><td><b>Edward Jenner</b></td><td>1796</td><td>Inocule la <b>vaccine (variole de la vache)</b> à James Phipps qui est ensuite protégé de la variole. Variole éradiquée en 1980. En France, obligation du vaccin antivariolique en 1902.</td></tr>
+<tr><td><b>Villermé</b></td><td>1840</td><td>« Tableau de l'état physique et moral des ouvriers » : maladie et mort liées à la pauvreté et aux conditions de travail. Mène à la loi de 1841 sur le travail des enfants. <b>Épidémiologie sociale</b>.</td></tr>
+<tr><td><b>Haussmann</b></td><td>1809-1891</td><td>Préfet de la Seine : travaux d'eau, égouts, aération = première santé publique structurée, populationnelle et préventive.</td></tr>
+<tr><td><b>Edwin Chadwick</b></td><td>1842</td><td>« Villermé anglais » : enquête sanitaire sur les ouvriers, base des réformes d'assainissement en Angleterre.</td></tr>
+<tr><td><b>Semmelweis</b></td><td>1847</td><td>Lavage des mains à la solution chlorée : chute de la mortalité maternelle par fièvre puerpérale (voir fiche 8).</td></tr>
+<tr><td><b>Rudolf Virchow</b></td><td>1848</td><td>Épidémie de typhus de Haute-Silésie : « la médecine est une science sociale, la politique n'est que la médecine à grande échelle ».</td></tr>
+<tr><td><b>John Snow</b></td><td>1854</td><td><b>Choléra et eau</b> : carte des décès, pompe de Broad Street ; comparaison de deux compagnies des eaux = « expérience naturelle ».</td></tr>
+<tr><td><b>Florence Nightingale</b></td><td>Crimée, 1850s</td><td>Collecte des décès de soldats : les infections tuent plus que les blessures. <b>Diagrammes en aires polaires</b> pour convaincre les décideurs. Professionnalise les soins infirmiers.</td></tr>
+<tr><td><b>Louis Pasteur</b></td><td>1881-1888</td><td>Théorie des germes. Vaccin contre le charbon (1881), rage (Joseph Meister, 1885). Institut Pasteur (1888). Avec Roux et Chamberland : atténuation de la virulence.</td></tr>
+<tr><td><b>Robert Koch</b></td><td>fin XIX<sup>e</sup></td><td>Découvre les bacilles de la <b>tuberculose</b> et du <b>choléra</b>, établit le lien causal micro-organisme et maladie.</td></tr>
+<tr><td><b>Madeleine Brès</b></td><td>1875</td><td>Première Française docteur en médecine. Thèse sur l'allaitement, puériculture, santé des femmes et enfants.</td></tr>
+<tr><td><b>Alice Hamilton</b></td><td>1919</td><td>Médecine du travail aux USA (Hull House) : intoxications au plomb et mercure ; première femme professeure à Harvard Medical School. Prévention à la source : remplacer, modifier, ventiler, protéger, réglementer.</td></tr>
+<tr><td><b>Léonie Chaptal</b> †</td><td>début XX<sup>e</sup></td><td>Infirmières visiteuses, école d'infirmières, œuvres sociales (Plaisance, Paris). Une politique ne s'applique pas sans <b>professionnels formés, reconnus et répartis</b> sur le territoire <span class="s">✪</span>.</td></tr>
+<tr><td><b>Andrija Štampar</b> †</td><td>XX<sup>e</sup></td><td>Médecin croate, médecine sociale, centres de santé ruraux, école de santé publique de Zagreb. Préside la <b>1<sup>re</sup> Assemblée mondiale de la santé</b> (1948).</td></tr>
+<tr><td><b>Geoffrey Rose</b> †</td><td>1985</td><td><i>Sick Individuals and Sick Populations</i> : approche <b>« haut risque »</b> (protéger les plus exposés) vs approche <b>populationnelle</b> (déplacer toute la distribution du risque) <span class="s">✪</span> : une petite mesure pour chacun donne un grand bénéfice collectif.</td></tr>
+<tr><td><b>Michael Marmot</b></td><td>2010</td><td><b>Universalisme proportionné</b> : mesure universelle + soutien plus intense pour ceux qui ont le plus d'obstacles.</td></tr>
+<tr><td><b>Simone Veil</b></td><td>1974-79</td><td>Loi du <b>17 janvier 1975</b> dépénalisant l'IVG (objectif sanitaire : fin des avortements clandestins dangereux) ; contraception remboursée ; <b>loi de 1976</b> contre le tabagisme. Première présidente du Parlement européen élu (1979).</td></tr>
+<tr><td>Psychiatrie</td><td>1816-1819</td><td>Médecin légiste et aliéniste, première chaire de psychiatrie créée en 1819 ; réforme des institutions psychiatriques <span class="s">✪</span> (nom lisible dans la fiche : à vérifier).</td></tr>
+</table></div>
+
+<h3>Grandes périodes</h3>
+<ul>
+<li><b>Hygiénisme (XIX<sup>e</sup>)</b> : révolution industrielle, villes insalubres, surmortalité ouvrière ; réponse par la statistique, l'ingénierie sanitaire (eau, égouts, logement, travail).</li>
+<li><b>Ère pasteurienne</b> : vaccination, antibiotiques, hôpital, protection maternelle et infantile.</li>
+<li><b>Transition épidémiologique</b> : passage d'une mortalité dominée par les maladies infectieuses à une mortalité dominée par les <b>maladies chroniques</b> (cardiovasculaires, cancers, diabète). La prévention doit alors agir sur comportements, conditions sociales et inégalités.</li>
+<li><b>Déclaration d'Alma-Ata (1978)</b> : la santé est un droit fondamental, les soins de santé primaires sont essentiels, la participation des populations est indispensable.</li>
+</ul>
+<div class="done"><button type="button" data-done="s10" aria-pressed="false">Marquer comme lu</button></div>
+</section>
+
+<!-- ============ FLASH ============ -->
+<section id="s11">
+<div class="head"><h2>Flash final : à relire juste avant l'épreuve</h2><span class="t">≈ 3 min</span></div>
+<ul>
+<li><span class="s">✪✪✪</span> Beveridge = <b>universalité</b>, impôts, État. Bismarck = cotisations, travailleurs.</li>
+<li><span class="s">✪✪✪</span> France : <b>libre choix du médecin</b>. USA : <b>privé + 3 programmes</b> (Medicare, Medicaid, SCHIP), 17 % du PIB, 9 % non couverts.</li>
+<li><span class="s">✪✪✪</span> <b>CSBM 255 Md€ = 8,7 % du PIB</b> ; Sécu 78,7 %, complémentaires 12,8 %, ménages 7,8 %.</li>
+<li><span class="s">✪✪✪</span> <b>Hépatite B</b> : sang + sexuel + mère-enfant ; vaccin obligatoire soignants.</li>
+<li><span class="s">✪✪✪</span> <b>Botulisme</b> : conserves, paralysie.</li>
+<li><span class="s">✪✪</span> Secteur 1 = pas de dépassement ; hors convention = remboursement &lt; 1 €.</li>
+<li><span class="s">✪✪</span> <b>Ticket modérateur</b> = calculé sur le tarif Sécu ; <b>reste à charge</b> = après Sécu et complémentaire.</li>
+<li><span class="s">✪✪</span> AES : trempage antiseptique 5 min, TPE VIH &lt; 48 h, 28 jours, accident du travail.</li>
+<li><span class="s">✪✪</span> Viande hachée bien cuite ; froid &lt; 10 °C, chaud ≥ 63 °C, &lt; 2 h.</li>
+<li><span class="s">✪✪</span> Sages-femmes et dentistes = professions médicales.</li>
+<li><b>Prévention</b> : primaire = incidence ; secondaire = dépistage ; tertiaire = complications ; quaternaire = éviter l'excès de soins.</li>
+<li><b>Incidence</b> = nouveaux cas ; <b>prévalence</b> = tous les cas ; <b>létalité</b> = décès parmi les malades.</li>
+<li><b>RR</b> = TA exposés / TA non exposés (exemple : 30 % / 10 % = 3).</li>
+<li><b>R0</b> rougeole 12-18, seuil immunité collective = 1 − 1/R0 (≈ 95 %).</li>
+<li><b>Ottawa 1986</b> : 5 axes. <b>OMS</b> : santé = bien-être physique, mental, social.</li>
+<li><b>38 MDO</b>, <b>RSI 2005</b> (196 États), USPPI déclarée par le DG de l'OMS.</li>
+<li><b>Cancers</b> : 1<sup>re</sup> cause de décès (27 %), 40 % évitables. <b>EVSI</b> 65,9 (F) / 64,4 (H). <b>Alcool</b> : 2 verres/jour, 10/semaine.</li>
+<li><b>Semmelweis</b> : mains + Javel. <b>Snow</b> : choléra + pompe. <b>Jenner</b> : vaccine 1796. <b>Rose</b> : approche populationnelle.</li>
+</ul>
+</section>
+
+<footer>
+<p>Source : 11 fiches Médisup « actualisation » UE8 Santé publique (2026-2027). Résumé fait à partir de scans lus par OCR : vérifier les chiffres marqués (?) sur la fiche.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var key="sp_lu_v1";var st={};
+  try{st=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
+  document.querySelectorAll("[data-done]").forEach(function(b){
+    var id=b.getAttribute("data-done");
+    function paint(){var on=!!st[id];b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?"Lu ✓":"Marquer comme lu"}
+    paint();
+    b.addEventListener("click",function(){st[id]=!st[id];try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}paint()});
+  });
+})();
+</script>
+</body>
+</html>
